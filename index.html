@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Stewart Racing</title>
+<meta name="description" content="The official website of Ben Stewart, racing driver from New Zealand.">
+<link rel="icon" href="images/logo-wide.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="home" data-page="home">
+
+<section class="hero">
+  <!-- MAIN PHOTO: swap the src for the new image (landscape, at least 2000px wide) -->
+  <img src="images/2026/bathurst-grandstand.jpg" alt="Ben Stewart's #99 car in front of the Bathurst grandstand">
+  <div class="wrap">
+    <div class="num">#99</div>
+    <h1>Ben<br>Stewart</h1>
+    <div class="sub">Racing Driver &middot; New Zealand</div>
+    <a href="news.html" class="btn light">Latest News</a>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="row-head"><h2 class="title left fade">Latest News</h2><a class="link" href="news.html">All news</a></div>
+    <div class="news" id="homeNews"></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap band" id="homeResults"></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="row-head"><h2 class="title left fade">Gallery</h2><a class="link" href="gallery.html">View all</a></div>
+    <div id="homeGallery"></div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
