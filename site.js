@@ -39,7 +39,7 @@
         </div>
         <div class="cta-actions">
           <a class="cta-email" href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>
-          <a class="btn white" href="contact.html">Get in touch</a>
+          <a class="btn white" href="contact.html">Contact me</a>
         </div>
       </div>
     </section>`);
@@ -76,6 +76,24 @@
 
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th');
   const cell = p => `<span class="p ${p === 1 ? 'win' : p <= 3 ? 'pod' : (typeof p !== 'number' || p > 10) ? 'out' : ''}">${typeof p === 'number' ? 'P' + p : esc(p)}</span>`;
+  /* Championship position after each round: P1 at the top */
+  const posChart = R => {
+    const S = R.standings, n = S.length, worst = Math.max(10, ...S);
+    const x = i => n === 1 ? 50 : 6 + i * (88 / (n - 1));
+    const y = p => 8 + (p - 1) * (84 / (worst - 1));
+    const pts = S.map((p, i) => `${x(i)},${y(p)}`).join(' ');
+    const grid = [1, 5, 10].filter(p => p <= worst).map(p => `<div class="pc-grid" style="top:${y(p)}%"><span>P${p}</span></div>`).join('');
+    return `<div class="pos-chart fade">
+      <div class="pc-head"><h3>Championship position</h3><small>After each round</small></div>
+      <div class="pc-plot">
+        ${grid}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" /></svg>
+        ${S.map((p, i) => `<div class="pc-dot${p === 1 ? ' lead' : ''}" style="left:${x(i)}%;top:${y(p)}%"><b>P${p}</b></div>`).join('')}
+      </div>
+      <div class="pc-x">${R.rounds.map((r, i) => `<span style="left:${x(i)}%">${esc(r.name)}</span>`).join('')}</div>
+    </div>`;
+  };
+
   const season = R => {
     const n = Math.max(...R.rounds.map(r => r.races.length));
     return `<div class="season">
@@ -84,6 +102,7 @@
         <div class="standing"><div><b>${ord(R.position).toUpperCase()}</b><small>Championship</small></div><div><b>${R.points.toLocaleString()}</b><small>Points</small></div></div>
       </div>
       <div class="stat-row fade">${R.stats.map(s => `<div><b>${esc(s.n)}</b><small>${esc(s.l)}</small></div>`).join('')}</div>
+      ${R.standings && R.standings.length === R.rounds.length ? posChart(R) : ''}
       <table class="rtable fade">
         <thead><tr><th>Round</th>${Array.from({ length: n }, (_, i) => `<th><span class="hide-sm">Race </span>${i + 1}</th>`).join('')}<th>Pts</th></tr></thead>
         <tbody>${R.rounds.map((r, i) => `<tr><td><small>Round ${i + 1}</small>${esc(r.name)}</td>${r.races.map(p => `<td>${cell(p)}</td>`).join('')}<td>${r.points}</td></tr>`).join('')}</tbody>
@@ -126,12 +145,11 @@
     $('homeNews').innerHTML = NEWS.slice(0, 3).map(card).join('');
     const R = RESULTS[0];
     if (R) {
-      const last = R.rounds[R.rounds.length - 1];
       $('homeResults').innerHTML = `
-        <div class="fade"><div class="k">Latest results</div><h2 style="margin-top:14px">${esc(R.season)}</h2>
+        <div class="fade"><div class="k">Season review</div><h2 style="margin-top:14px">${esc(R.season)}</h2>
           <a class="btn white cta" href="results.html">Full results</a></div>
         <div class="fade"><div class="k">Championship</div><b>${ord(R.position).toUpperCase()}</b></div>
-        <div class="fade"><div class="k">Last round · ${esc(last.name)}</div><b style="font-size:clamp(32px,4vw,52px)">${last.races.map(p => typeof p === 'number' ? 'P' + p : esc(p)).join(' · ')}</b></div>`;
+        <div class="fade band-stats">${R.stats.map(s => `<div><b>${esc(s.n)}</b><div class="k">${esc(s.l)}</div></div>`).join('')}</div>`;
     }
     $('homeGallery').innerHTML = galleryGrid(GALLERY.slice(0, 4), 'strip');
     lightbox(GALLERY.slice(0, 4));
@@ -166,7 +184,7 @@
   }
 
   if (page === 'about') {
-    $('highlights').innerHTML = HIGHLIGHTS.map(h => `<li><b>${esc(h.year)}</b><span>${esc(h.text)}</span></li>`).join('');
+    $('highlights').innerHTML = HIGHLIGHTS.map((h, i) => `<li${i === HIGHLIGHTS.length - 1 ? ' class="now"' : ''}><span class="yr">${esc(h.year)}</span><h3>${esc(h.title || h.text)}</h3>${h.title ? `<p>${esc(h.text)}</p>` : ''}</li>`).join('');
   }
 
   if (page === 'contact') {

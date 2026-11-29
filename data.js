@@ -14,7 +14,7 @@ const CONTACT_EMAIL = "ben.stewart.bsr@gmail.com";
 const TICKER = [
   "2026 GR Cup runner-up",
   "Race winner at Bathurst",
-  "Car #99",
+  "6 podiums in 2026",
   "Follow @benstewartracing"
 ];
 
@@ -169,6 +169,8 @@ const RESULTS = [
       { name: "Bathurst",   races: [3, 2, 1],  points: 272 },
       { name: "Sandown",    races: [8, 13, 6], points: 192 }
     ],
+    /* Championship position after each round (for the chart) */
+    standings: [7, 6, 4, 1, 2],
     stats: [
       { n: "1",     l: "Win" },
       { n: "6",     l: "Podiums" },
@@ -186,12 +188,16 @@ const RESULTS = [
 const SCHEDULE_TITLE = "2027 Schedule";
 const SCHEDULE = [];
 
-/* ---------- CAREER HIGHLIGHTS (About page) ---------- */
+/* ---------- CAREER PATH (About page timeline) ----------
+   Oldest first. The last step is highlighted.
+*/
 const HIGHLIGHTS = [
-  { year: "2026",  text: "GR Cup runner-up · Race win at Bathurst · 6 podiums" },
-  { year: "2024",  text: "3rd, TGRA86 Scholarship Series · 2 race wins" },
-  { year: "2023",  text: "Winner, inaugural Toyota Scholarship" },
-  { year: "Debut", text: "National RX8 Champion in first car season · 14 wins from 18 races" }
+  { year: "Karting", title: "Seven years in karts", text: "Racing across New Zealand" },
+  { year: "Age 16",  title: "National RX8 Champion", text: "In my first car season · 14 wins from 18 races" },
+  { year: "2023",    title: "Australian debut", text: "Top 5 in both rounds with 99Motorsport · Winner, inaugural Toyota Scholarship" },
+  { year: "2024",    title: "3rd, TGRA86 Scholarship Series", text: "2 race wins" },
+  { year: "2025",    title: "GR Cup debut", text: "First season in the category" },
+  { year: "2026",    title: "GR Cup runner-up", text: "Race win at Bathurst · 6 podiums · pole position" }
 ];
 
 /* ---------- GALLERY ----------
