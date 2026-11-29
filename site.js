@@ -10,12 +10,12 @@
   const fbIcon = '<svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1h-3.6C10 1 9.2 3.9 9.2 5.8V8H7v4h2.2v11H14V12h3.3l.4-4H14z"/></svg>';
 
   const PAGES = [
-    ['news', 'News', 'news.html'],
-    ['results', 'Results', 'results.html'],
-    ['schedule', 'Schedule', 'schedule.html'],
-    ['about', 'About', 'about.html'],
-    ['gallery', 'Gallery', 'gallery.html'],
-    ['contact', 'Contact', 'contact.html']
+    ['news', 'News', '/news/'],
+    ['results', 'Results', '/results'],
+    ['schedule', 'Schedule', '/schedule'],
+    ['about', 'About', '/about'],
+    ['gallery', 'Gallery', '/gallery'],
+    ['contact', 'Contact', '/contact']
   ];
   const activeKey = page === 'article' ? 'news' : page;
 
@@ -23,7 +23,7 @@
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="nav" id="nav">
       <div class="wrap nav-inner">
-        <a href="index.html" class="logo"><img src="images/logo-wide.png" alt="Ben Stewart Racing"><span>Ben Stewart</span></a>
+        <a href="/" class="logo"><img src="images/logo-wide.png" alt="Ben Stewart Racing"><span>Ben Stewart</span></a>
         <ul class="menu">${PAGES.map(([k, label, href]) => `<li><a href="${href}"${k === activeKey ? ' class="active" aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul>
         <button class="burger" id="burger" aria-label="Menu"><span></span></button>
       </div>
@@ -39,7 +39,7 @@
         </div>
         <div class="cta-actions">
           <a class="cta-email" href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>
-          <a class="btn white" href="contact.html">Contact me</a>
+          <a class="btn white" href="/contact">Contact me</a>
         </div>
       </div>
     </section>`);
@@ -48,7 +48,7 @@
     <footer>
       <div class="wrap">
         <div class="f-top">
-          <a href="index.html" class="logo"><img src="images/logo-wide.png" alt="Ben Stewart Racing"></a>
+          <a href="/" class="logo"><img src="images/logo-wide.png" alt="Ben Stewart Racing"></a>
           <div class="f-links">
             <div><h4>Explore</h4>${PAGES.map(([, label, href]) => `<a href="${href}">${label}</a>`).join('')}</div>
             <div><h4>Contact</h4><a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></div>
@@ -65,7 +65,7 @@
   /* ---------- Shared renderers ---------- */
   const card = n => {
     const ext = !!n.url;
-    const href = ext ? esc(n.url) : `article.html?id=${encodeURIComponent(n.id)}`;
+    const href = ext ? esc(n.url) : `/news/${encodeURIComponent(n.id)}`;
     return `
     <a class="card fade" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>
       <div class="img"><img src="${esc(n.image)}" alt="" loading="lazy"></div>
@@ -147,7 +147,7 @@
     if (R) {
       $('homeResults').innerHTML = `
         <div class="fade"><div class="k">Season review</div><h2 style="margin-top:14px">${esc(R.season)}</h2>
-          <a class="btn white cta" href="results.html">Full results</a></div>
+          <a class="btn white cta" href="/results">Full results</a></div>
         <div class="fade"><div class="k">Championship</div><b>${ord(R.position).toUpperCase()}</b></div>
         <div class="fade band-stats">${R.stats.map(s => `<div><b>${esc(s.n)}</b><div class="k">${esc(s.l)}</div></div>`).join('')}</div>`;
     }
@@ -160,16 +160,9 @@
   }
 
   if (page === 'article') {
-    const id = new URLSearchParams(location.search).get('id');
-    const n = NEWS.find(x => x.id === id && !x.url) || NEWS.find(x => !x.url);
-    document.title = `${n.title} | Ben Stewart Racing`;
-    $('artHero').innerHTML = `<img src="${esc(n.image)}" alt="">`;
-    $('art').innerHTML = `
-      <a class="back" href="news.html">&larr; All news</a>
-      <h1>${esc(n.title)}</h1>${n.date ? `<time>${esc(n.date)}</time>` : '<div style="height:40px"></div>'}
-      ${n.body.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
-      ${n.photos && n.photos.length ? `<div class="art-photos">${n.photos.map(p => `<img src="${esc(p)}" alt="" loading="lazy">`).join('')}</div>` : ''}`;
-    $('more').innerHTML = NEWS.filter(x => x !== n).slice(0, 3).map(card).join('');
+    /* Story content is pre-built into the page by build.js; just fill "More news" */
+    const id = document.body.dataset.id;
+    $('more').innerHTML = NEWS.filter(x => x.id !== id).slice(0, 3).map(card).join('');
   }
 
   if (page === 'results') {

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /article.html
+
+Sitemap: https://benstewartracing.com/sitemap.xml
