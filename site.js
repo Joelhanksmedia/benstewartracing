@@ -35,11 +35,11 @@
       <div class="wrap">
         <div>
           <h2>Get in touch</h2>
-          <p>For sponsorship, media and partnership enquiries, email Ben directly.</p>
+          <p>For sponsorship, media and partnership enquiries, email me directly.</p>
         </div>
         <div class="cta-actions">
           <a class="cta-email" href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>
-          <a class="btn white" href="contact.html">Contact Ben</a>
+          <a class="btn white" href="contact.html">Get in touch</a>
         </div>
       </div>
     </section>`);
