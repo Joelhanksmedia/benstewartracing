@@ -58,7 +58,7 @@
             </div></div>
           </div>
         </div>
-        <div class="f-bottom"><span>&copy; ${new Date().getFullYear()} Ben Stewart Racing</span><span>Wellington, New Zealand</span></div>
+        <div class="f-bottom"><span>&copy; ${new Date().getFullYear()} Ben Stewart Racing</span><span>Kiwi racing driver</span></div>
       </div>
     </footer>`);
 
