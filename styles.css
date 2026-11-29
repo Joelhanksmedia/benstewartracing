@@ -227,3 +227,28 @@ footer { background: var(--ink); color: #fff; padding: 80px 0 40px; }
 .hero .wrap { justify-content: flex-start; align-items: flex-start; text-align: left; padding-top: 130px; padding-bottom: 0; }
 .hero h1 { font-size: clamp(52px, 8vw, 120px); }
 @media (max-width: 640px) { .hero .wrap { padding-top: 104px; } .hero .sub { margin: 14px 0 22px; } }
+
+/* ---------- Contact ---------- */
+.cta-band { background: var(--blue); color: #fff; padding: 72px 0; }
+.cta-band .wrap { display: flex; justify-content: space-between; align-items: center; gap: 32px 48px; flex-wrap: wrap; }
+.cta-band h2 { font-size: clamp(32px, 4.4vw, 52px); }
+.cta-band p { margin-top: 12px; font-size: 17px; max-width: 520px; opacity: .92; }
+.cta-actions { display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap; }
+.cta-email { font-family: var(--head); font-weight: 700; font-size: clamp(17px, 2vw, 22px); border-bottom: 2px solid rgba(255,255,255,.6); padding-bottom: 2px; overflow-wrap: anywhere; }
+.cta-email:hover { border-color: #fff; }
+.btn.white:hover { color: #fff; }
+.btn.outline { border: 2px solid var(--ink); color: var(--ink); }
+.btn.outline:hover { background: var(--ink); color: #fff; }
+.contact { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; align-items: start; }
+.contact .k { font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.c-email { display: inline-block; font-family: var(--head); font-weight: 800; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1; color: var(--blue); overflow-wrap: anywhere; }
+.c-email:hover { text-decoration: underline; }
+.c-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 32px 0 28px; }
+.c-note { color: #374151; font-size: 17px; max-width: 560px; }
+.c-side { border-top: 2px solid var(--ink); padding-top: 24px; }
+.c-social { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--head); font-weight: 700; font-size: 18px; }
+.c-social svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.c-social small { display: block; font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--muted); }
+.c-social:hover { color: var(--blue); }
+@media (max-width: 860px) { .contact { grid-template-columns: 1fr; gap: 48px; } .menu { gap: 0; } }
+@media (min-width: 861px) and (max-width: 1100px) { .menu { gap: 24px; } }

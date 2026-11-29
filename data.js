@@ -4,6 +4,12 @@
    page files for day-to-day updates.
    ===================================================================== */
 
+/* ---------- CONTACT ----------
+   Shown on the Contact page, in the "Get in touch" band on every page,
+   and in the footer.
+*/
+const CONTACT_EMAIL = "ben.stewart.bsr@gmail.com";
+
 /* ---------- SCROLLING BANNER (home page) ---------- */
 const TICKER = [
   "2026 GR Cup runner-up",

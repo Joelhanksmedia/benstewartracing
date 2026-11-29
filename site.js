@@ -5,6 +5,7 @@
   const page = document.body.dataset.page;
   const IG = 'https://www.instagram.com/benstewartracing/';
   const FB = 'https://www.facebook.com/benstewartracing';
+  const EMAIL = (typeof CONTACT_EMAIL !== 'undefined' && CONTACT_EMAIL) || 'ben.stewart.bsr@gmail.com';
   const igIcon = '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg>';
   const fbIcon = '<svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1h-3.6C10 1 9.2 3.9 9.2 5.8V8H7v4h2.2v11H14V12h3.3l.4-4H14z"/></svg>';
 
@@ -13,7 +14,8 @@
     ['results', 'Results', 'results.html'],
     ['schedule', 'Schedule', 'schedule.html'],
     ['about', 'About', 'about.html'],
-    ['gallery', 'Gallery', 'gallery.html']
+    ['gallery', 'Gallery', 'gallery.html'],
+    ['contact', 'Contact', 'contact.html']
   ];
   const activeKey = page === 'article' ? 'news' : page;
 
@@ -28,6 +30,20 @@
     </header>`);
 
   /* ---------- Footer ---------- */
+  if (page !== 'contact') document.body.insertAdjacentHTML('beforeend', `
+    <section class="cta-band">
+      <div class="wrap">
+        <div>
+          <h2>Get in touch</h2>
+          <p>For sponsorship, media and partnership enquiries, email Ben directly.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="cta-email" href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>
+          <a class="btn white" href="contact.html">Contact Ben</a>
+        </div>
+      </div>
+    </section>`);
+
   document.body.insertAdjacentHTML('beforeend', `
     <footer>
       <div class="wrap">
@@ -35,7 +51,7 @@
           <a href="index.html" class="logo"><img src="images/logo-wide.png" alt="Ben Stewart Racing"></a>
           <div class="f-links">
             <div><h4>Explore</h4>${PAGES.map(([, label, href]) => `<a href="${href}">${label}</a>`).join('')}</div>
-            <div><h4>Enquiries</h4><a href="mailto:ben.stewart.bsr@gmail.com">ben.stewart.bsr@gmail.com</a></div>
+            <div><h4>Contact</h4><a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></div>
             <div><h4>Follow</h4><div class="social">
               <a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${igIcon}</a>
               <a href="${FB}" target="_blank" rel="noopener" aria-label="Facebook">${fbIcon}</a>
@@ -151,6 +167,32 @@
 
   if (page === 'about') {
     $('highlights').innerHTML = HIGHLIGHTS.map(h => `<li><b>${esc(h.year)}</b><span>${esc(h.text)}</span></li>`).join('');
+  }
+
+  if (page === 'contact') {
+    $('contactBody').innerHTML = `
+      <div class="contact fade">
+        <div class="c-main">
+          <div class="k">Email</div>
+          <a class="c-email" href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>
+          <div class="c-actions">
+            <a class="btn dark" href="mailto:${esc(EMAIL)}">Send an email</a>
+            <button class="btn outline" id="copyEmail" type="button">Copy address</button>
+          </div>
+          <p class="c-note">Sponsorship, partnership, media and interview enquiries are all welcome.</p>
+        </div>
+        <div class="c-side">
+          <div class="k">Follow</div>
+          <a class="c-social" href="${IG}" target="_blank" rel="noopener">${igIcon}<span>Instagram<small>@benstewartracing</small></span></a>
+          <a class="c-social" href="${FB}" target="_blank" rel="noopener">${fbIcon}<span>Facebook<small>Ben Stewart Racing</small></span></a>
+        </div>
+      </div>`;
+    const cb = $('copyEmail');
+    cb.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(EMAIL); cb.textContent = 'Copied'; }
+      catch { cb.textContent = EMAIL; }
+      setTimeout(() => { cb.textContent = 'Copy address'; }, 2500);
+    });
   }
 
   if (page === 'gallery') {
