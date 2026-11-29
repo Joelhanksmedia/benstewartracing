@@ -221,3 +221,9 @@ footer { background: var(--ink); color: #fff; padding: 80px 0 40px; }
 .fade.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } .ticker-track { animation: none; } }
 
+
+/* Hero text sits top-left so the car and its sponsors stay clear */
+.hero::after { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,.25) 100%); }
+.hero .wrap { justify-content: flex-start; align-items: flex-start; text-align: left; padding-top: 130px; padding-bottom: 0; }
+.hero h1 { font-size: clamp(52px, 8vw, 120px); }
+@media (max-width: 640px) { .hero .wrap { padding-top: 104px; } .hero .sub { margin: 14px 0 22px; } }
