@@ -4,18 +4,26 @@
    page files for day-to-day updates.
    ===================================================================== */
 
-/* ---------- CONTACT ----------
-   Shown on the Contact page, in the "Get in touch" band on every page,
-   and in the footer.
-*/
-const CONTACT_EMAIL = "ben.stewart.bsr@gmail.com";
-
 /* ---------- SCROLLING BANNER (home page) ---------- */
 const TICKER = [
   "2026 GR Cup runner-up",
   "Race winner at Bathurst",
-  "6 podiums in 2026",
+  "GT4 Australia 2027 with Method Motorsport",
+  "Car #99",
   "Follow @benstewartracing"
+];
+
+/* ---------- HOME PAGE HEADER PHOTOS ----------
+   These fade from one to the next every few seconds, in this order.
+   Use landscape photos (wider than tall), at least 2000px wide.
+*/
+const HERO_PHOTOS = [
+  { src: "images/2026/bathurst-grandstand.jpg", alt: "Ben Stewart's #99 car in front of the Bathurst grandstand" },
+  { src: "images/2026/townsville-2.jpg",        alt: "Ben Stewart at speed in Townsville" },
+  { src: "images/2026/queensland-track.jpg",    alt: "Ben Stewart racing at Queensland Raceway" },
+  { src: "images/2026/bathurst-podium.jpg",     alt: "Ben Stewart on the top step of the podium at Bathurst" },
+  { src: "images/2026/bathurst-bridge.jpg",     alt: "Ben Stewart leading the field at Bathurst" },
+  { src: "images/2026/townsville-1.jpg",        alt: "Ben Stewart on the Townsville street circuit" }
 ];
 
 /* ---------- NEWS ----------
@@ -30,6 +38,34 @@ const TICKER = [
       title, date, image, source: "Velocity News NZ", url: "https://..."
 */
 const NEWS = [
+  {
+    id: "stewart-joins-method-motorsport-gt4-australia",
+    title: "Stewart steps up to GT4 Australia with Method Motorsport",
+    date: "Dec 16, 2026",
+    image: "images/2026/gt4-announcement.jpg",
+    photos: [],
+    body: `Ben Stewart will step up to Monochrome GT4 Australia in 2027, joining Method Motorsport to race the #24 McLaren Artura GT4.
+
+The move follows a breakout 2026 season in which the 21-year-old New Zealander finished runner-up in the TOYOTA GAZOO Racing Australia GR Cup. Stewart claimed a race win at Bathurst, six podiums and a pole position, and went into the final round at Sandown as championship leader.
+
+Method Motorsport is co-owned by two-time Bathurst winner Chaz Mostert and has won the GT4 Australia championship for the past three seasons.
+
+"I'm pretty excited to be going racing in GT4 Australia," said Stewart. "I feel like I've almost served my time in 86s now, so I'm really keen to move up to a proper race car and compete against some seriously talented drivers."
+
+"To be joining such a professional team like Method Motorsport, and having Chaz Mostert involved, is a massive opportunity for progressing my career. I think it's definitely the right time to move up."
+
+The step to GT4 is the next stage in a rapid rise for Stewart. He made his car racing debut in New Zealand's Mazda Racing Series in 2022, winning the championship in his first season. He then moved to Australia with 99Motorsport, where he won the inaugural Toyota Scholarship, finished third in the TGRA86 Scholarship Series and contended for the GR Cup title.
+
+GT4 Australia, run by SRO, brings together manufacturers including McLaren, Porsche, Mercedes-AMG, BMW and Aston Martin, with a grid featuring former Supercars and Carrera Cup drivers.
+
+"There are ex-Supercars drivers and Carrera Cup drivers taking part, so it's exciting to be competing in such a high-profile category," said Stewart. "With SRO running it and getting to race at the same event as the 12 Hour, I'm looking forward to being in front of all those big GT teams and getting that experience."
+
+Stewart will share the McLaren with 16-year-old Ruben Dan, who has raced in the UK's Ginetta Junior Championship and claimed titles in Legend Car Australia.
+
+"He's a bit like me, just driving whatever I can and gaining experience, so I'm really looking forward to working with him," said Stewart. "I've managed to get all the backing around me for next year, so I'm looking forward to having a good crack at it."
+
+The 2027 Monochrome GT4 Australia season begins with a standalone round in support of the Meguiar's Bathurst 12 Hour at Mount Panorama on February 11–14.`
+  },
   {
     id: "stewart-reflects-on-breakout-gr-cup-season",
     title: "Stewart reflects on breakout GR Cup season",
@@ -169,8 +205,6 @@ const RESULTS = [
       { name: "Bathurst",   races: [3, 2, 1],  points: 272 },
       { name: "Sandown",    races: [8, 13, 6], points: 192 }
     ],
-    /* Championship position after each round (for the chart) */
-    standings: [7, 6, 4, 1, 2],
     stats: [
       { n: "1",     l: "Win" },
       { n: "6",     l: "Podiums" },
@@ -183,21 +217,27 @@ const RESULTS = [
 /* ---------- SCHEDULE ----------
    Leave empty until the next season is announced (the page shows
    "Coming soon"). Then add one line per event, for example:
-   { dates: "11–14 Feb", event: "Round 1", series: "Series name", track: "Mount Panorama, Bathurst" },
+   { dates: "11–14 Feb", event: "Round 1", series: "Series name", track: "Mount Panorama, Bathurst", end: "2027-02-14" },
+   end (YYYY-MM-DD) lets the page dim finished rounds and highlight the next one.
 */
 const SCHEDULE_TITLE = "2027 Schedule";
-const SCHEDULE = [];
+const SCHEDULE_NOTE = "Monochrome GT4 Australia provisional calendar. Round 1 is subject to final agreement.";
+const SCHEDULE = [
+  { dates: "11–14 Feb", event: "Round 1", series: "GT4 Australia", track: "Mount Panorama, Bathurst NSW · Bathurst 12 Hour", end: "2027-02-14" },
+  { dates: "16–18 Apr", event: "Round 2", series: "GT4 Australia", track: "Phillip Island Grand Prix Circuit, VIC",           end: "2027-04-18" },
+  { dates: "28–30 May", event: "Round 3", series: "GT4 Australia", track: "The Bend Motorsport Park, SA",                     end: "2027-05-30" },
+  { dates: "23–25 Jul", event: "Round 4", series: "GT4 Australia", track: "Sydney Motorsport Park, NSW",                      end: "2027-07-25" },
+  { dates: "17–19 Sep", event: "Round 5", series: "GT4 Australia", track: "Queensland Raceway, QLD",                          end: "2027-09-19" },
+  { dates: "29–31 Oct", event: "Round 6", series: "GT4 Australia", track: "Mount Panorama, Bathurst NSW · Endurance finale",  end: "2027-10-31" }
+];
 
-/* ---------- CAREER PATH (About page timeline) ----------
-   Oldest first. The last step is highlighted.
-*/
+/* ---------- CAREER HIGHLIGHTS (About page) ---------- */
 const HIGHLIGHTS = [
-  { year: "Karting", title: "Seven years in karts", text: "Racing across New Zealand" },
-  { year: "Age 16",  title: "National RX8 Champion", text: "In my first car season · 14 wins from 18 races" },
-  { year: "2023",    title: "Australian debut", text: "Top 5 in both rounds with 99Motorsport · Winner, inaugural Toyota Scholarship" },
-  { year: "2024",    title: "3rd, TGRA86 Scholarship Series", text: "2 race wins" },
-  { year: "2025",    title: "GR Cup debut", text: "First season in the category" },
-  { year: "2026",    title: "GR Cup runner-up", text: "Race win at Bathurst · 6 podiums · pole position" }
+  { year: "2027",  text: "Signed with Method Motorsport for Monochrome GT4 Australia · #24 McLaren Artura GT4" },
+  { year: "2026",  text: "GR Cup runner-up · Race win at Bathurst · 6 podiums" },
+  { year: "2024",  text: "3rd, TGRA86 Scholarship Series · 2 race wins" },
+  { year: "2023",  text: "Winner, inaugural Toyota Scholarship" },
+  { year: "Debut", text: "National RX8 Champion in first car season · 14 wins from 18 races" }
 ];
 
 /* ---------- GALLERY ----------
