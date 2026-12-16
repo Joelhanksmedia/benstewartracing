@@ -4,12 +4,18 @@
    page files for day-to-day updates.
    ===================================================================== */
 
+/* ---------- CONTACT ----------
+   Shown on the Contact page, in the "Get in touch" band on every page,
+   and in the footer.
+*/
+const CONTACT_EMAIL = "ben.stewart.bsr@gmail.com";
+
 /* ---------- SCROLLING BANNER (home page) ---------- */
 const TICKER = [
   "2026 GR Cup runner-up",
-  "Race winner at Bathurst",
   "GT4 Australia 2027 with Method Motorsport",
-  "Car #99",
+  "Race winner at Bathurst",
+  "6 podiums in 2026",
   "Follow @benstewartracing"
 ];
 
@@ -18,12 +24,12 @@ const TICKER = [
    Use landscape photos (wider than tall), at least 2000px wide.
 */
 const HERO_PHOTOS = [
+  { src: "images/2026/hero-sandown.jpg",        alt: "Ben Stewart's #99 car at speed at Sandown" },
   { src: "images/2026/bathurst-grandstand.jpg", alt: "Ben Stewart's #99 car in front of the Bathurst grandstand" },
   { src: "images/2026/townsville-2.jpg",        alt: "Ben Stewart at speed in Townsville" },
   { src: "images/2026/queensland-track.jpg",    alt: "Ben Stewart racing at Queensland Raceway" },
   { src: "images/2026/bathurst-podium.jpg",     alt: "Ben Stewart on the top step of the podium at Bathurst" },
-  { src: "images/2026/bathurst-bridge.jpg",     alt: "Ben Stewart leading the field at Bathurst" },
-  { src: "images/2026/townsville-1.jpg",        alt: "Ben Stewart on the Townsville street circuit" }
+  { src: "images/2026/bathurst-bridge.jpg",     alt: "Ben Stewart leading the field at Bathurst" }
 ];
 
 /* ---------- NEWS ----------
@@ -205,6 +211,8 @@ const RESULTS = [
       { name: "Bathurst",   races: [3, 2, 1],  points: 272 },
       { name: "Sandown",    races: [8, 13, 6], points: 192 }
     ],
+    /* Championship position after each round (for the chart) */
+    standings: [7, 6, 4, 1, 2],
     stats: [
       { n: "1",     l: "Win" },
       { n: "6",     l: "Podiums" },
@@ -231,13 +239,17 @@ const SCHEDULE = [
   { dates: "29–31 Oct", event: "Round 6", series: "GT4 Australia", track: "Mount Panorama, Bathurst NSW · Endurance finale",  end: "2027-10-31" }
 ];
 
-/* ---------- CAREER HIGHLIGHTS (About page) ---------- */
+/* ---------- CAREER PATH (About page timeline) ----------
+   Oldest first. The last step is highlighted.
+*/
 const HIGHLIGHTS = [
-  { year: "2027",  text: "Signed with Method Motorsport for Monochrome GT4 Australia · #24 McLaren Artura GT4" },
-  { year: "2026",  text: "GR Cup runner-up · Race win at Bathurst · 6 podiums" },
-  { year: "2024",  text: "3rd, TGRA86 Scholarship Series · 2 race wins" },
-  { year: "2023",  text: "Winner, inaugural Toyota Scholarship" },
-  { year: "Debut", text: "National RX8 Champion in first car season · 14 wins from 18 races" }
+  { year: "Karting", title: "Seven years in karts", text: "Racing across New Zealand" },
+  { year: "Age 16",  title: "National RX8 Champion", text: "In my first car season · 14 wins from 18 races" },
+  { year: "2023",    title: "Australian debut", text: "Top 5 in both rounds with 99Motorsport · Winner, inaugural Toyota Scholarship" },
+  { year: "2024",    title: "3rd, TGRA86 Scholarship Series", text: "2 race wins" },
+  { year: "2025",    title: "GR Cup debut", text: "First season in the category" },
+  { year: "2026",    title: "GR Cup runner-up", text: "Race win at Bathurst · 6 podiums · pole position" },
+  { year: "2027",    title: "GT4 Australia with Method Motorsport", text: "#24 McLaren Artura GT4" }
 ];
 
 /* ---------- GALLERY ----------
