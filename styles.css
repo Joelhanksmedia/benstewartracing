@@ -230,6 +230,88 @@ footer { background: var(--ink); color: #fff; padding: 80px 0 40px; }
 @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } .ticker-track { animation: none; } }
 
 
+/* Hero text sits top-left so the car and its sponsors stay clear */
+.hero::after { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,.25) 100%); }
+.hero .wrap { justify-content: flex-start; align-items: flex-start; text-align: left; padding-top: 130px; padding-bottom: 0; }
+.hero h1 { font-size: clamp(52px, 8vw, 120px); }
+@media (max-width: 640px) { .hero .wrap { padding-top: 104px; } .hero .sub { margin: 14px 0 22px; } }
+
+/* ---------- Contact ---------- */
+.cta-band { background: var(--blue); color: #fff; padding: 72px 0; }
+.cta-band .wrap { display: flex; justify-content: space-between; align-items: center; gap: 32px 48px; flex-wrap: wrap; }
+.cta-band h2 { font-size: clamp(32px, 4.4vw, 52px); }
+.cta-band p { margin-top: 12px; font-size: 17px; max-width: 520px; opacity: .92; }
+.cta-actions { display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap; }
+.cta-email { font-family: var(--head); font-weight: 700; font-size: clamp(17px, 2vw, 22px); border-bottom: 2px solid rgba(255,255,255,.6); padding-bottom: 2px; overflow-wrap: anywhere; }
+.cta-email:hover { border-color: #fff; }
+.btn.white:hover { color: #fff; }
+.btn.outline { border: 2px solid var(--ink); color: var(--ink); }
+.btn.outline:hover { background: var(--ink); color: #fff; }
+.contact { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; align-items: start; }
+.contact .k { font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.c-email { display: inline-block; font-family: var(--head); font-weight: 800; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1; color: var(--blue); overflow-wrap: anywhere; }
+.c-email:hover { text-decoration: underline; }
+.c-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 32px 0 28px; }
+.c-note { color: #374151; font-size: 17px; max-width: 560px; }
+.c-side { border-top: 2px solid var(--ink); padding-top: 24px; }
+.c-social { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--head); font-weight: 700; font-size: 18px; }
+.c-social svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.c-social small { display: block; font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--muted); }
+.c-social:hover { color: var(--blue); }
+@media (max-width: 860px) { .contact { grid-template-columns: 1fr; gap: 48px; } .menu { gap: 0; } }
+@media (min-width: 861px) and (max-width: 1100px) { .menu { gap: 24px; } }
+
+/* ---------- Partner with Ben (home) ---------- */
+section.partner { background: var(--grey); }
+.partner-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.partner-img { aspect-ratio: 4/3; overflow: hidden; background: #e5e7eb; }
+.partner-img img { width: 100%; height: 100%; object-fit: cover; }
+.partner-copy h2 { font-size: clamp(38px, 5vw, 64px); margin-bottom: 24px; }
+.partner-copy p { font-size: 18px; line-height: 1.7; color: #374151; max-width: 540px; }
+.partner-copy ul { list-style: none; margin: 24px 0 36px; border-top: 2px solid var(--ink); max-width: 540px; }
+.partner-copy li { padding: 14px 0 14px 28px; border-bottom: 1px solid #d1d5db; position: relative; font-weight: 500; }
+.partner-copy li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 9px; height: 9px; background: var(--blue); transform: rotate(45deg); }
+@media (max-width: 860px) { .partner-inner { grid-template-columns: 1fr; gap: 40px; } }
+
+/* Home season review stats */
+.band-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.band-stats b { font-size: clamp(36px, 4vw, 52px); margin: 0 0 6px; }
+
+/* ---------- Results: championship position chart ---------- */
+.pos-chart { margin: 0 0 64px; }
+.pc-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.pc-head h3 { font-size: 22px; }
+.pc-head small { font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.pc-plot { position: relative; height: 260px; margin-left: 40px; }
+.pc-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pc-plot polyline { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pc-grid { position: absolute; left: 0; right: 0; border-top: 1px dashed #cfd3da; }
+.pc-grid span { position: absolute; left: -40px; top: -9px; font-family: var(--head); font-weight: 700; font-size: 12px; color: var(--muted); }
+.pc-dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; border: 3px solid var(--blue); }
+.pc-dot.lead { background: var(--blue); }
+.pc-dot b { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-family: var(--head); font-weight: 800; font-size: 16px; white-space: nowrap; }
+.pc-x { position: relative; height: 28px; margin: 14px 0 0 40px; }
+.pc-x span { position: absolute; transform: translateX(-50%); font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+@media (max-width: 600px) { .pc-plot { height: 200px; } .pc-x span { font-size: 10px; letter-spacing: 0; } .pc-x span:nth-child(even) { top: 16px; } .pc-x { height: 40px; } }
+
+/* ---------- About: career path timeline ---------- */
+.career .title { margin-bottom: 56px; }
+.tl { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: relative; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: #333; }
+.tl li { position: relative; padding: 36px 20px 0 0; }
+.tl li::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 2px solid #777; }
+.tl li.now::before { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 6px rgba(5,117,255,.25); }
+.tl .yr { font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #a3a3a3; }
+.tl li.now .yr { color: var(--blue); }
+.tl h3 { font-size: 20px; line-height: 1.1; margin: 10px 0 8px; }
+.tl p { color: #bdbdbd; font-size: 15px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .tl { grid-template-columns: 1fr; padding-left: 36px; }
+  .tl::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+  .tl li { padding: 0 0 32px; }
+  .tl li::before { left: -36px; top: 2px; }
+}
+
 /* Schedule: finished rounds, next race, note */
 .sched li.past { opacity: .4; }
 .sched li.next .e small { color: var(--blue); }
